@@ -1,0 +1,15 @@
+services:
+  eventos:
+    build: ./eventos
+    ports:
+      - "8091:8091"
+    restart: on-failure
+
+  pedidos:
+    build: ./inscripciones
+    ports:
+      - "8082:8082"
+    environment:
+      EVENTOS_URL: http://eventos:8081
+    depends_on:
+      - eventos
